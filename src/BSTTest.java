@@ -4,20 +4,9 @@ public class BSTTest {
     private static final Random RNG = new Random();
 
     private static class Trial{
-        private final int height;
-        private final double avgNodesPerFind;
 
-        Trial(int height, double avgNodesPerFind){
-            this.height = height;
-            this.avgNodesPerFind = avgNodesPerFind;
-        }
+        Trial(){
 
-        int getHeight(){
-            return height;
-        }
-
-        double getAvgNodesPerFind(){
-            return avgNodesPerFind;
         }
     }
 
@@ -31,15 +20,13 @@ public class BSTTest {
             values[i] = v;
         }
 
-        long totalVisited = 0;
         for (int v: values){
-            FindResult r = tree.find(v);
-            if (!r.getFound()){
+            boolean r = tree.find(v);
+            if (!r){
                 throw new IllegalStateException("Value " + v + " should be in the tree");
             }
-            totalVisited += r.getNodesVisited();
         }
-        return new Trial(tree.height(), (double) totalVisited / n);
+        return new Trial();
     }
 
     public static void main(String[] args){
@@ -51,17 +38,13 @@ public class BSTTest {
         System.out.println("-".repeat(55));
 
         for (int n : counts){
-            int k = n * 100; //same ratio of numbers n to range k is maintained for each
-            double heightSum = 0;
-            double findSum = 0;
+            int k = 10000; //same range as lab example
 
             for (int t = 0; t < trials; t++){
                 Trial result = runTrial(n,k);
-                heightSum += result.getHeight();
-                findSum += result.getAvgNodesPerFind();
             }
             System.out.printf("%7d %9d %7d %11.2f %15.2f%n", //.2 rounds to two decimal places
-                    n, k, trials, heightSum / trials, findSum/trials);
+                    n, k, trials,  / trials, /trials);
         }
     }
 }
